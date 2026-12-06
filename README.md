@@ -14,6 +14,10 @@ Site institucional de uma página: Diadema/SP e online.
   - `gerar_imagens.py`: gera a imagem de compartilhamento e os ícones.
   - `fotos/`: fotos usadas no site (e os originais).
 
+## Publicar na Vercel
+
+O arquivo `vercel.json` na raiz já diz à Vercel que o site publicado é a pasta `site/`. Basta importar o repositório (preset "Other") e publicar. Cada push na branch `main` gera uma nova publicação.
+
 ## Como atualizar
 
 Precisa de Python 3 com a biblioteca Pillow (`pip install pillow`).
