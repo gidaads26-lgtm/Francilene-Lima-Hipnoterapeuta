@@ -18,7 +18,7 @@
   color-scheme:light;
   --oliva:#46523A;--oliva-2:#38432E;--noite:#29321F;
   --salvia:#DCE2CF;--salvia-2:#EDF0E6;--fundo:#F7F8F4;--branco:#FFFFFF;
-  --ouro:#BFA061;--ouro-claro:#E2C98C;--vinho:#7A2E4A;
+  --ouro:#BFA061;--ouro-claro:#E2C98C;--vinho:#7A2E4A;--cta:#8A3155;--cta-escuro:#6E2442;
   --texto:#1E221B;--suave:#4A5243;--claro:#F1F3EC;--claro-suave:#CDD5BF;
   --ease:cubic-bezier(.22,1,.36,1);
   --serif:'Marcellus','Cormorant Garamond',Georgia,serif;
@@ -56,6 +56,12 @@ a:not(.btn):not(.ico-redondo),summary{transition:opacity .2s var(--ease)}a:not(.
 @media (hover:hover){.btn:hover::after{animation:respira 1.1s var(--ease)}.btn:hover .seta{transform:translateX(4px)}}
 .btn:active{transform:scale(.97)}
 .btn.claro{--bg:var(--claro);--fg:var(--oliva-2)}
+/* botões de WhatsApp: vinho da paleta, complementar ao oliva */
+.btn[data-wa]{--bg:var(--cta);--fg:#FFF7FA;box-shadow:0 8px 22px -10px rgba(122,46,74,.55)}
+.btn[data-wa] .in::before{content:"";position:absolute;inset:0;background:var(--cta-escuro);opacity:0;transition:opacity .25s var(--ease)}
+@media (hover:hover){.btn[data-wa]:hover .in::before{opacity:1}}
+.btn[data-wa]:active .in::before{opacity:1}
+.metodo .btn[data-wa],.caixa .btn[data-wa],.final .btn[data-wa],.painel .btn[data-wa]{box-shadow:0 0 0 1.5px rgba(226,201,140,.55),0 10px 26px -10px rgba(0,0,0,.45)}
 .btn.contorno{background:transparent;color:var(--oliva-2);box-shadow:inset 0 0 0 1.5px var(--oliva)}
 .btn.contorno::after{border-color:var(--oliva)}
 @keyframes respira{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.4)}}
