@@ -38,7 +38,7 @@ ENDERECO = {
 
 # Domínio final, com https e sem barra no fim. Ex.: 'https://www.francilenehipnose.com.br'
 # Enquanto estiver vazio, o site usa endereços relativos para a imagem de compartilhamento.
-DOMINIO = ''
+DOMINIO = 'https://francilenelimahipnoterapeuta.vercel.app'
 
 # Link do perfil no Google Meu Negócio. Vazio = abre uma busca no Google Maps.
 GOOGLE_NEGOCIO = ''
