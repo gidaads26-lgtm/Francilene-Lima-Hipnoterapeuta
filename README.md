@@ -28,7 +28,7 @@ Precisa de Python 3 com a biblioteca Pillow (`pip install pillow`).
 
 ### Quando tiver o domínio
 
-Em `build.py`, preencha `DOMINIO = 'https://www.seudominio.com.br'` e rode o build. Isso ativa o link canonical e deixa a imagem de compartilhamento com endereço completo, que o WhatsApp exige. Se trocar a `og-image.jpg` depois de publicada, aumente o `?v=1` para `?v=2` em `build.py`, para o WhatsApp buscar a nova.
+Em `build.py`, preencha `DOMINIO = 'https://www.seudominio.com.br'` e rode o build. Isso ativa o link canonical e deixa a imagem de compartilhamento com endereço completo, que o WhatsApp exige. Se trocar a `og-image.jpg` depois de publicada, aumente o número em `?v=2` (por exemplo, para `?v=3`) em `build.py`, para o WhatsApp buscar a nova.
 
 ### Foto do consultório
 
@@ -44,4 +44,4 @@ Preencha `GOOGLE_NEGOCIO` com o link do perfil. Enquanto estiver vazio, o ícone
 
 ### Fontes da imagem de compartilhamento
 
-O site usa Marcellus e Urbanist do Google Fonts. Para a `og-image.jpg` sair com essas fontes, baixe os arquivos `.ttf` em fonts.google.com e coloque em `fonte/fontes/` (`Marcellus-Regular.ttf`, `Urbanist-Medium.ttf`, `Urbanist-SemiBold.ttf`). Sem elas, o script usa fontes parecidas do sistema.
+O site usa Marcellus e Urbanist do Google Fonts. Os arquivos dessas fontes já estão em `fonte/fontes/` (licença OFL, que permite redistribuir), e a `og-image.jpg` sai com elas.

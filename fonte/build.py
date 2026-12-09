@@ -61,6 +61,8 @@ DEPOIMENTOS = [
 ]
 
 TITULO = f'{NOME} | {PROFISSAO}'
+# Texto que aparece embaixo do título na prévia do link (WhatsApp mostra cerca de 2 linhas)
+DESCRICAO_CURTA = 'Hipnose clínica para ansiedade e depressão, em Diadema/SP e online. Agende sua consulta de avaliação.'
 DESCRICAO = ('Hipnoterapeuta clínica em Diadema/SP e online. Hipnose clínica para ansiedade, '
              'depressão e outras dores emocionais. Agende sua consulta de avaliação pelo WhatsApp.')
 
@@ -136,7 +138,7 @@ def main():
 
     base = DOMINIO.rstrip('/')
     url_site = (base + '/') if base else ''
-    og_img = (base + '/og-image.jpg?v=1') if base else 'og-image.jpg?v=1'
+    og_img = (base + '/og-image.jpg?v=2') if base else 'og-image.jpg?v=2'
 
     jsonld = {
         '@context': 'https://schema.org', '@type': 'ProfessionalService',
@@ -158,17 +160,19 @@ def main():
         '<meta property="og:type" content="website">', '<meta property="og:locale" content="pt_BR">',
         f'<meta property="og:site_name" content="{esc(NOME)}">',
         f'<meta property="og:title" content="{esc(TITULO)}">',
-        f'<meta property="og:description" content="{esc(DESCRICAO)}">',
+        f'<meta property="og:description" content="{esc(DESCRICAO_CURTA)}">',
     ]
     if url_site:
         head.append(f'<meta property="og:url" content="{url_site}">')
     head += [
-        f'<meta property="og:image" content="{og_img}">', '<meta property="og:image:width" content="1200">',
+        f'<meta property="og:image" content="{og_img}">',
+        *([f'<meta property="og:image:secure_url" content="{og_img}">'] if og_img.startswith('https://') else []),
+        '<meta property="og:image:type" content="image/jpeg">', '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{esc(NOME)}, {esc(PROFISSAO)} em Diadema/SP e online">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(TITULO)}">',
-        f'<meta name="twitter:description" content="{esc(DESCRICAO)}">',
+        f'<meta name="twitter:description" content="{esc(DESCRICAO_CURTA)}">',
         f'<meta name="twitter:image" content="{og_img}">',
         '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">',
         '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">',
