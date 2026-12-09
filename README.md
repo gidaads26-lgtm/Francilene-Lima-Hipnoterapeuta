@@ -28,11 +28,11 @@ Precisa de Python 3 com a biblioteca Pillow (`pip install pillow`).
 
 ### Quando tiver o domínio
 
-Em `build.py`, preencha `DOMINIO = 'https://www.seudominio.com.br'` e rode o build. Isso ativa o link canonical e deixa a imagem de compartilhamento com endereço completo, que o WhatsApp exige. Se trocar a `og-image.jpg` depois de publicada, aumente o número em `?v=2` (por exemplo, para `?v=3`) em `build.py`, para o WhatsApp buscar a nova.
+Em `build.py`, preencha `DOMINIO = 'https://www.seudominio.com.br'` e rode o build. Isso ativa o link canonical e deixa a imagem de compartilhamento com endereço completo, que o WhatsApp exige. Se trocar a `og-image.jpg` depois de publicada, aumente o número em `?v=3` (por exemplo, para `?v=4`) em `build.py`, para o WhatsApp buscar a nova.
 
-### Foto do consultório
+### Fotos do consultório
 
-Coloque uma foto vertical em `fonte/fotos/consultorio.jpg` (até 1000px de largura) e preencha `FOTO_CONSULTORIO = 'fotos/consultorio.jpg'`. Sem foto, aparece o aviso "Fotos do consultório em breve".
+Coloque fotos verticais em `fonte/fotos/` (até 1000px de largura) e liste em `FOTOS_CONSULTORIO`, no `build.py`, com um texto descritivo para cada uma. Com duas ou mais, o site mostra as duas primeiras em cápsulas sobrepostas; com nenhuma, aparece o aviso "Fotos do consultório em breve".
 
 ### Depoimentos
 

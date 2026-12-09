@@ -29,7 +29,7 @@ TELEFONE_EXIBICAO = '+55 11 93079-9296'
 INSTAGRAM = 'https://www.instagram.com/francilenehipnoterapeuta/'
 
 ENDERECO = {
-    'rua': 'Rua São Joaquim, 173',
+    'rua': 'Rua Arthur Sampaio Moreira, 173',
     'bairro': 'Centro',
     'cidade': 'Diadema',
     'uf': 'SP',
@@ -48,9 +48,12 @@ GOOGLE_NEGOCIO = ''
 # ------------------------------------------------------------------
 FOTO_HERO = 'fotos/hero.jpg'
 FOTO_SOBRE = 'fotos/quem-sou-eu.jpg'
-# Coloque a foto do consultório em fotos/consultorio.jpg (vertical) e preencha:
-FOTO_CONSULTORIO = ''            # ex.: 'fotos/consultorio.jpg'
-ALT_CONSULTORIO = 'Consultório da Francilene em Diadema'
+# Fotos do consultório (verticais). Com 2 ou mais, o site mostra as 2 primeiras
+# em cápsulas sobrepostas; com 1, uma cápsula; sem nenhuma, o aviso "em breve".
+FOTOS_CONSULTORIO = [
+    ('fotos/consultorio-1.jpg', 'Recepção do consultório em Diadema, com balcão de mármore e parede vinho'),
+    ('fotos/consultorio-2.jpg', 'Logotipo dourado na parede da recepção do consultório'),
+]
 
 # ------------------------------------------------------------------
 # DEPOIMENTOS: só reais e autorizados. Lista vazia = a seção não aparece.
@@ -116,12 +119,21 @@ def montar_depoimentos():
 
 
 def montar_consultorio():
-    if FOTO_CONSULTORIO and os.path.exists(os.path.join(AQUI, FOTO_CONSULTORIO)):
-        return f'<img src="{b64(FOTO_CONSULTORIO)}" alt="{esc(ALT_CONSULTORIO)}">'
-    return ('<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" '
-            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-5 0-8-4-11"/>'
-            '<path d="M12 21c0-4 1-7 5-9"/><path d="M8 10C5.5 9 4.5 6.5 5 4c3 .4 4 3 3 6zM17 12c2.5-1 3.5-3.5 3-6-3 .4-4 3-3 6z"/>'
-            '<path d="M7 21h10"/></svg>Fotos do consultório em breve</div>')
+    aneis = '<span class="anel dois" aria-hidden="true"></span><span class="anel" aria-hidden="true"></span>'
+    fotos = [(f, alt) for f, alt in FOTOS_CONSULTORIO if os.path.exists(os.path.join(AQUI, f))]
+    if not fotos:
+        vazio = ('<div class="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" '
+                 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-5 0-8-4-11"/>'
+                 '<path d="M12 21c0-4 1-7 5-9"/><path d="M8 10C5.5 9 4.5 6.5 5 4c3 .4 4 3 3 6zM17 12c2.5-1 3.5-3.5 3-6-3 .4-4 3-3 6z"/>'
+                 '<path d="M7 21h10"/></svg>Fotos do consultório em breve</div>')
+        return f'<div class="cap-wrap cap-abre">{aneis}<div class="cap">{vazio}</div></div>'
+    img = lambda f, alt: f'<img src="{b64(f)}" alt="{esc(alt)}" width="800" height="1177">'
+    if len(fotos) == 1:
+        return f'<div class="cap-wrap cap-abre">{aneis}<div class="cap">{img(*fotos[0])}</div></div>'
+    return ('<div class="galeria">'
+            f'<div class="cap-wrap cap-abre g1">{aneis}<div class="cap">{img(*fotos[0])}</div></div>'
+            f'<div class="cap-wrap cap-abre g2"><div class="cap">{img(*fotos[1])}</div></div>'
+            '</div>')
 
 
 def main():
@@ -138,7 +150,7 @@ def main():
 
     base = DOMINIO.rstrip('/')
     url_site = (base + '/') if base else ''
-    og_img = (base + '/og-image.jpg?v=2') if base else 'og-image.jpg?v=2'
+    og_img = (base + '/og-image.jpg?v=3') if base else 'og-image.jpg?v=3'
 
     jsonld = {
         '@context': 'https://schema.org', '@type': 'ProfessionalService',
