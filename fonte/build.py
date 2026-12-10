@@ -52,7 +52,6 @@ FOTO_SOBRE = 'fotos/quem-sou-eu.jpg'
 # em cápsulas sobrepostas; com 1, uma cápsula; sem nenhuma, o aviso "em breve".
 FOTOS_CONSULTORIO = [
     ('fotos/consultorio-1.jpg', 'Recepção do consultório em Diadema, com balcão de mármore e parede vinho'),
-    ('fotos/consultorio-2.jpg', 'Logotipo dourado na parede da recepção do consultório'),
 ]
 
 # ------------------------------------------------------------------
