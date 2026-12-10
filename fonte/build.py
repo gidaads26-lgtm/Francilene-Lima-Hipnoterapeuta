@@ -150,7 +150,7 @@ def main():
 
     base = DOMINIO.rstrip('/')
     url_site = (base + '/') if base else ''
-    og_img = (base + '/og-image.jpg?v=3') if base else 'og-image.jpg?v=3'
+    og_img = (base + '/og-image.jpg?v=4') if base else 'og-image.jpg?v=4'
 
     jsonld = {
         '@context': 'https://schema.org', '@type': 'ProfessionalService',

@@ -28,7 +28,7 @@ Precisa de Python 3 com a biblioteca Pillow (`pip install pillow`).
 
 ### Quando tiver o domínio
 
-Em `build.py`, preencha `DOMINIO = 'https://www.seudominio.com.br'` e rode o build. Isso ativa o link canonical e deixa a imagem de compartilhamento com endereço completo, que o WhatsApp exige. Se trocar a `og-image.jpg` depois de publicada, aumente o número em `?v=3` (por exemplo, para `?v=4`) em `build.py`, para o WhatsApp buscar a nova.
+Em `build.py`, preencha `DOMINIO = 'https://www.seudominio.com.br'` e rode o build. Isso ativa o link canonical e deixa a imagem de compartilhamento com endereço completo, que o WhatsApp exige. Se trocar a `og-image.jpg` depois de publicada, aumente o número em `?v=4` (por exemplo, para `?v=5`) em `build.py`, para o WhatsApp buscar a nova.
 
 ### Fotos do consultório
 
